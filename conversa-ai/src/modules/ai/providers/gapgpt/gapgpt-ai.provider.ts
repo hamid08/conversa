@@ -41,7 +41,7 @@ export class GapGptAiProvider implements AiProvider {
         Authorization: `Bearer ${this.apiToken}`,
       },
       body: JSON.stringify({
-        model: model ?? this.defaultModel,
+        model: this.defaultModel,
         messages: history,
       }),
     });
