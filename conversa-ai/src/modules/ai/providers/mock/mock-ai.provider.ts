@@ -1,12 +1,8 @@
-
 import {
   AiProvider,
   AiProviderMessage,
 } from '@app/ai/interfaces/ai-provider.interface';
-import {
-  Injectable,
-  InternalServerErrorException,
-} from '@nestjs/common';
+import { Injectable, InternalServerErrorException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
 type MockAiScenario = 'success' | 'slow' | 'failure';
@@ -18,11 +14,10 @@ export class MockAiProvider implements AiProvider {
   private readonly slowDelayMs: number;
 
   constructor(private readonly configService: ConfigService) {
-    this.scenario =
-      this.configService.get<MockAiScenario>(
-        'MOCK_AI_SCENARIO',
-        'success',
-      );
+    this.scenario = this.configService.get<MockAiScenario>(
+      'MOCK_AI_SCENARIO',
+      'success',
+    );
 
     this.successDelayMs = this.configService.get<number>(
       'MOCK_AI_SUCCESS_DELAY_MS',

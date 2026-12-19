@@ -35,7 +35,7 @@ export class AiWorkerService implements OnModuleInit, OnModuleDestroy {
     private readonly aiServiceClient: AiServiceClient,
     private readonly conversationEventsService: ConversationEventsService,
     private readonly dataSource: DataSource,
-  ) { }
+  ) {}
 
   onModuleInit(): void {
     this.logger.log('AI Worker started.');

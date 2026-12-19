@@ -37,7 +37,10 @@ import { AiWorkerModule } from '@app/ai-worker/ai-worker.module';
         retryAttempts: 5,
         retryDelay: 3000,
 
-        logging: configService.get<string>('NODE_ENV') === 'development' ? ['error', 'warn'] : ['error'],
+        logging:
+          configService.get<string>('NODE_ENV') === 'development'
+            ? ['error', 'warn']
+            : ['error'],
 
         migrations: [__dirname + '/database/migrations/*{.js,.ts}'],
       }),
@@ -52,4 +55,4 @@ import { AiWorkerModule } from '@app/ai-worker/ai-worker.module';
     AiWorkerModule,
   ],
 })
-export class AppModule { }
+export class AppModule {}

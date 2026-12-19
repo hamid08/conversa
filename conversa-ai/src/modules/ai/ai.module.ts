@@ -1,10 +1,7 @@
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
-import {
-  AI_PROVIDER,
-  AiProvider,
-} from './interfaces/ai-provider.interface.js';
+import { AI_PROVIDER, AiProvider } from './interfaces/ai-provider.interface.js';
 
 import { AiController } from './ai.controller.js';
 import { GapGptAiProvider } from './providers/gapgpt/gapgpt-ai.provider.js';

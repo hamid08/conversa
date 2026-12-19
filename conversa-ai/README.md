@@ -1,6 +1,6 @@
 # Conversa AI Service
 
-The Conversa AI service is a standalone NestJS application responsible for generating AI responses.
+The Conversa AI Service is a standalone NestJS application responsible for generating AI responses.
 
 It provides a separate service boundary between the backend API and the AI generation implementation. The current implementation uses a deterministic Mock AI provider, so no external LLM credentials are required.
 
@@ -30,7 +30,9 @@ The service does not manage users, conversations, messages, or AI jobs. These re
 
 The AI service runs independently from the backend API.
 
-The backend API communicates with this service through an HTTP client abstraction. The background worker delegates AI generation to the service rather than implementing provider-specific logic itself.
+The backend API communicates with this service through an HTTP client abstraction. The background worker, which runs within the API application, delegates AI generation to the service rather than implementing provider-specific logic itself.
+
+Communication between the API and AI service is authenticated using a shared service token configured through environment variables.
 
 This separation allows the mock implementation to be replaced with a real LLM provider without changing the core conversation and job-processing workflow.
 
@@ -52,13 +54,22 @@ These scenarios make it possible to test normal processing, long-running request
 
 The service configuration is provided through environment variables.
 
-Create a local `.env` file based on `.env.example` before running the application.
+Create a local `.env` file based on `.env.example` before running the application:
 
 ```bash
 cp .env.example .env
 ```
 
 Update the values according to your local environment.
+
+The service uses port `3002` by default in the Conversa architecture.
+
+The backend API must be configured with the corresponding service URL and authentication token:
+
+- `AI_SERVICE_URL` – Base URL of this service.
+- `AI_SERVICE_TOKEN` – Shared authentication token used for API-to-service communication.
+
+Ensure the API and AI service use matching authentication tokens.
 
 Do not commit the `.env` file or expose service credentials.
 
@@ -90,23 +101,24 @@ Start the production build:
 npm run start:prod
 ```
 
-The service uses port `3002` by default in the Conversa architecture.
+The service listens on the configured port, which defaults to `3002`.
 
 ## 8. Integration with Backend API
 
-The backend API communicates with the AI service through its configured base URL.
+The backend API communicates with the AI service through its configured base URL and service authentication token.
 
-The backend worker sends the conversation history and requested model to the AI service and receives the generated response.
+The API's background worker sends the conversation history and requested model to the AI service and receives the generated response.
 
 The API remains responsible for:
 
 - Creating and claiming AI jobs.
 - Managing job execution attempts.
+- Handling retries and stale job recovery.
 - Persisting assistant messages.
 - Updating job status.
 - Publishing conversation events.
 
-The AI service only handles response generation.
+The AI service only handles response generation and does not persist conversation or job state.
 
 ## 9. Current Limitations
 

@@ -55,7 +55,7 @@ npm install
 
 Create a `.env` file in the project root using `.env.example` as a reference.
 
-Configure the PostgreSQL connection and application settings in the `.env` file.
+Configure the PostgreSQL connection, authentication settings, and AI service connection in the `.env` file.
 
 ### Environment Variables
 
@@ -71,13 +71,17 @@ Configure the PostgreSQL connection and application settings in the `.env` file.
 | `JWT_SECRET` | JWT signing secret |
 | `ADMIN_EMAIL` | Initial administrator email |
 | `ADMIN_PASSWORD` | Initial administrator password |
-| `CORS_ORIGINS` | Allowed frontend origins |
+| `CORS_ORIGINS` | Allowed frontend origins, comma-separated |
+| `AI_SERVICE_URL` | Base URL of the Conversa AI Service |
+| `AI_SERVICE_TOKEN` | Authentication token used for API-to-AI-service communication |
+
+**Security:** Never commit `.env` files or real credentials to version control. Use `.env.example` with placeholder values.
 
 ## Running the Application
 
 ### Production / Evaluation Setup
 
-After configuring the `.env` file and ensuring PostgreSQL is available, execute:
+After configuring the `.env` file and ensuring PostgreSQL and the Conversa AI Service are available, execute:
 
 ```bash
 npm run deploy
@@ -150,7 +154,9 @@ The **AI Worker**, running within the API application, periodically claims pendi
 
 Processing preserves sequential execution within each conversation while allowing jobs from different conversations to run concurrently.
 
-For response generation, the worker communicates with the separate **Conversa AI Service** through an API-side client abstraction. This keeps AI generation independent of the conversation and job management logic.
+For response generation, the worker communicates with the separate **Conversa AI Service** through an API-side client abstraction. The service URL and authentication token are configured using `AI_SERVICE_URL` and `AI_SERVICE_TOKEN`.
+
+This separation keeps AI generation independent of the conversation and job management logic.
 
 The current AI service uses a deterministic mock provider and does not require an external LLM provider.
 
